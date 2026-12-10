@@ -106,7 +106,11 @@ def load_pin_file(target_path: pathlib.Path) -> dict[str, FileData]:
     return {}
 
 
-def main(cli_args: CLIArgs) -> int:
+def main() -> int:
+    return _main(parse_args())
+
+
+def _main(cli_args: CLIArgs) -> int:
     """The main function."""
     target_path = pathlib.Path(cli_args.target_path)
 
@@ -172,4 +176,4 @@ def parse_args(args: list[str] | None = None) -> CLIArgs:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(parse_args()))
+    raise SystemExit(main())
